@@ -6,32 +6,24 @@ class Solution {
 public:
     int longestConsecutive(vector<int>& nums)
     {
-        if(nums.size() == 0) return 0;
-        unordered_set<int> Set;
-        int num_min,num_max;
-        num_min = num_max = nums[0];
-        for(int i:nums)
+        if(nums.size()==0) return 0;
+        unordered_set<int> Map;
+        for(int i : nums) Map.insert(i);
+        int len = 0,Ans = 0;
+        for(int i :Map)
         {
-            Set.insert(i);
-            if(i>num_max) num_max = i;
-            if(i<num_min) num_min = i;
-        }
-        //bool inLine = false;
-        int ans = 0,lenth = 0;
-        for(int i = num_min;i<=num_max;i++)
-        {
-            
-            if(Set.find(i)!=Set.end())
+            if(Map.find(i-1)==Map.end())
             {
-                lenth++;
-                ans = ans<lenth?lenth:ans;
-            }
-            else
-            {
-                lenth = 0;
+                int tmp = i;
+                while(Map.find(tmp++)!=Map.end())
+                {
+                    len++;
+                    Ans = Ans<len?len:Ans;
+                }
+                len = 0;
             }
         }
-        return ans;
+        return Ans;
     }
 };
 int main()
