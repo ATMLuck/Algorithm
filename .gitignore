@@ -10,3 +10,5 @@ docs/
 *.bat
 *.sh
 temp*
+in.txt
+out.txt
